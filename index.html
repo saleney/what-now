@@ -29,6 +29,24 @@ h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.055em}
 
 .activity-doodle{width:58px;height:58px;display:grid;place-items:center;margin:0 0 11px;border:3px solid var(--line);border-radius:49% 51% 41% 59%;background:var(--pink);box-shadow:3px 4px 0 rgba(41,60,59,.2);font:700 35px/1 Fraunces,Georgia,serif;transform:rotate(-6deg)}
 button,input,select{font-family:"Space Grotesk",system-ui,sans-serif}
+
+/* A practical play sheet, retaining the hand-drawn choice symbols. */
+:root{--paper:#f0efeb;--ink:#252622;--muted:#6c6a61;--line:#aaa69b;--green:#c7d0ba;--pink:#ddc3b5;--yellow:#e8d8b4;--blue:#c7d3d1}
+body{background:var(--paper)}
+h1,h2{font-weight:500;line-height:.98}
+.brand,.kicker{color:#98553d}
+.mark,.doodle,.activity-doodle{border-width:1px;box-shadow:none}
+.choice{border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;font-weight:500}
+.choice:hover,.choice:focus-visible{background:#e5e2d9;transform:none;box-shadow:none}
+.activity{border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none;padding-left:0;padding-right:0}
+.do{border:0;border-left:1px solid #98553d;border-radius:0;background:none;padding:4px 0 4px 18px}
+.action{border:1px solid #98553d;border-radius:0;background:#98553d;color:#fff9ef;box-shadow:none;min-height:44px;font:12px "DM Mono",monospace}
+.action:active{transform:translateY(1px);box-shadow:none}.secondary{background:none;color:#98553d}
+.reset{min-height:44px;border-radius:0}
+.salene-home-link{display:inline-flex;align-items:center;min-height:44px;border:0;border-radius:0;background:none;box-shadow:none;padding:8px 0;color:#98553d}
+.salene-home-link:hover,.salene-home-link:focus-visible{background:none;text-decoration:underline;outline-color:#98553d}
+button:focus-visible{outline:2px solid #98553d;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
