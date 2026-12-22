@@ -389,6 +389,12 @@ function useDifferentStuff(){state.stuff="anything";showActivity();}
 
 function showActivity(options={}){
  let pool=eligibleActivities(options);
+ // If only the clock is in the way, offer the shortest existing idea instead of a dead end.
+ if(!pool.length&&!options.relaxTime){
+  const longer=eligibleActivities({...options,relaxTime:true});
+  const shortest=Math.min(...longer.map(a=>a.minutesMin));
+  pool=longer.filter(a=>a.minutesMin===shortest);
+ }
  if(!pool.length){showNoMatch();return;}
  if(current&&pool.length>1) pool=pool.filter(a=>a.title!==current.title);
 
