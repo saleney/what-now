@@ -255,6 +255,7 @@ const normalizedActivities=activities.map(activity=>{
 
 let state={age:null,kids:null,mode:null,stuff:null,time:null};
 let current=null;
+let seen=new Set();
 
 let firstRender=true;
 function render(x){
@@ -270,6 +271,7 @@ const messLabel=m=>m==="none"?"no mess":m==="little"?"a little mess":`${m} mess`
 function home(){
  state={age:null,kids:null,mode:null,stuff:null,time:null};
  current=null;
+ seen=new Set();
  render(`
   <div class="mark">?</div>
   <h1>Hmm.</h1>
@@ -396,10 +398,14 @@ function showActivity(options={}){
   pool=longer.filter(a=>a.minutesMin===shortest);
  }
  if(!pool.length){showNoMatch();return;}
- if(current&&pool.length>1) pool=pool.filter(a=>a.title!==current.title);
+ // "Another" works through every fitting idea before any repeats.
+ const unseen=pool.filter(a=>!seen.has(a.title));
+ if(unseen.length) pool=unseen;
+ else { seen=new Set(); if(current&&pool.length>1) pool=pool.filter(a=>a.title!==current.title); }
 
  const a=pool[Math.floor(Math.random()*pool.length)];
  current=a;
+ seen.add(a.title);
 
  render(`
   <div class="activity">
