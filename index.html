@@ -13,7 +13,7 @@ body{background:radial-gradient(circle at 8% 11%,rgba(255,228,119,.55) 0 42px,tr
 .app{width:min(720px,100%);min-height:100vh;margin:auto;padding:21px 18px;display:flex;flex-direction:column}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px}
 .brand{font:13px 'Recursive', ui-monospace, monospace;color:var(--ink)}
-.reset{border:2px solid transparent;border-radius:99px;background:none;color:var(--muted);font:11px 'Recursive', ui-monospace, monospace;cursor:pointer;padding:7px 9px}.reset:hover,.reset:focus-visible{border-color:var(--line);color:var(--ink);outline:none}
+.reset{border:2px solid transparent;border-radius:99px;background:none;color:var(--muted);font:11px 'Recursive', ui-monospace, monospace;cursor:pointer;padding:7px 9px}.reset:hover,.reset:focus-visible{border-color:var(--line);color:var(--ink);outline:none}[tabindex="-1"]:focus{outline:none}.meta span+span::before{content:"· ";color:var(--muted)}
 main{flex:1;display:flex;align-items:center;justify-content:center}
 .screen{width:100%;text-align:center;padding:28px 0;animation:in .32s ease}@keyframes in{from{opacity:0;transform:translateY(9px) rotate(.3deg)}to{opacity:1;transform:none}}
 .mark{width:62px;height:62px;display:grid;place-items:center;margin:0 auto 15px;border:2px solid var(--line);border-radius:48% 52% 42% 58%;background:var(--yellow);box-shadow:4px 5px 0 rgba(41,60,59,.22);font-size:31px;transform:rotate(-8deg)}
@@ -232,7 +232,13 @@ const activities=[
 {age:["9+"],kids:["2","3+"],title:"Hum the Song",emoji:"🎵",copy:"Hum a song without the words.",do:"Everyone else guesses it. Whoever gets it hums next.",time:"5–15 min",energy:["calm","make"],materials:["any"],adult:"independent",mess:"none"},
 {age:["4-5"],kids:["1","2","3+"],title:"Flashlight Shadows",emoji:"🔦",copy:"Turn off the lights and turn on a flashlight.",do:"Make shadow animals on the wall with your hands.",time:"5–15 min",energy:["calm","make"],materials:["any"],adult:"together",mess:"none"},
 {age:["6-8"],kids:["1","2","3+"],title:"Whisper Story",emoji:"🤫",copy:"Tell a bedtime story only in whispers.",do:"Take turns adding one quiet sentence. Keep it sleepy.",time:"5–10 min",energy:["calm"],materials:["any"],adult:"together",mess:"none"},
-{age:["mixed"],kids:["1","2","3+"],title:"Three Good Things",emoji:"🌙",copy:"Before bed, name three good things from today.",do:"They can be tiny. Everyone gets a turn, grown-ups too.",time:"5 min",energy:["calm"],materials:["any"],adult:"together",mess:"none"}
+{age:["mixed"],kids:["1","2","3+"],title:"Three Good Things",emoji:"🌙",copy:"Before bed, name three good things from today.",do:"They can be tiny. Everyone gets a turn, grown-ups too.",time:"5 min",energy:["calm"],materials:["any"],adult:"together",mess:"none"},
+/* five-minute ideas, so "Five minutes" has an answer for every age */
+{age:["6-8"],kids:["1","2","3+"],title:"Backwards Day",emoji:"",copy:"Cross the room backwards.",do:"Then sideways. Then like the floor is sticky. They choose the next rule.",time:"5 min",energy:["move"],materials:["any","outside"],adult:"supervise",mess:"none"},
+{age:["6-8","9+"],kids:["1","2","3+"],title:"One-Line Drawing",emoji:"",copy:"Draw something without lifting the pencil.",do:"A cat, a bike, your own shoe. Wobbly is the point. Guess each other's.",time:"5 min",energy:["make","calm"],materials:["make","any"],adult:"supervise",mess:"none"},
+{age:["4-5","6-8","9+"],kids:["1","2","3+"],title:"Sky Report",emoji:"",copy:"Step outside and report on the sky.",do:"Cloud shapes, colors, one weather prediction. Be dramatic about it.",time:"5–10 min",energy:["explore","calm"],materials:["outside"],adult:"supervise",mess:"none"},
+{age:["mixed"],kids:["2","3+"],title:"Pass the Face",emoji:"",copy:"Make a funny face and pass it on.",do:"Each person copies it, then changes one thing. The youngest goes first.",time:"5 min",energy:["move","make"],materials:["any"],adult:"together",mess:"none"},
+{age:["mixed"],kids:["2","3+"],title:"Hum and Guess",emoji:"",copy:"Hum a song everyone knows.",do:"Everyone else guesses. Little ones can hum an animal instead.",time:"5 min",energy:["calm","explore"],materials:["any","outside"],adult:"together",mess:"none"}
 ];
 
 const normalizedActivities=activities.map(activity=>{
@@ -250,7 +256,16 @@ const normalizedActivities=activities.map(activity=>{
 let state={age:null,kids:null,mode:null,stuff:null,time:null};
 let current=null;
 
-function render(x){document.getElementById("main").innerHTML=`<section class="screen">${x}</section>`}
+let firstRender=true;
+function render(x){
+ const main=document.getElementById("main");
+ main.innerHTML=`<section class="screen">${x}</section>`;
+ // Move keyboard and screen-reader focus to the new question or result.
+ const heading=main.querySelector("h1,h2,.question");
+ if(heading&&!firstRender){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+ firstRender=false;
+}
+const messLabel=m=>m==="none"?"no mess":m==="little"?"a little mess":`${m} mess`;
 
 function home(){
  state={age:null,kids:null,mode:null,stuff:null,time:null};
@@ -388,10 +403,10 @@ function showActivity(options={}){
    <p class="copy">${a.copy}</p>
    <div class="do"><strong>Try this:</strong><br>${a.do}</div>
    <div class="meta">
-    <span>⏱ ${a.time}</span>
-    <span>👧 ${state.kids} ${state.kids==="1"?"child":"children"}</span>
-    ${a.adult?`<span>👋 ${a.adult==="together"?"do it together":a.adult==="supervise"?"mostly supervise":"they can try it themselves"}</span>`:""}
-    ${a.mess?`<span>🧹 ${a.mess}</span>`:""}
+    <span>${a.time}</span>
+    <span>${state.kids} ${state.kids==="1"?"child":"children"}</span>
+    ${a.adult?`<span>${a.adult==="together"?"do it together":a.adult==="supervise"?"mostly supervise":"they can try it themselves"}</span>`:""}
+    ${a.mess?`<span>${messLabel(a.mess)}</span>`:""}
    </div>
    <div class="actions">
     <button class="action" onclick="showActivity()">↻ Another</button>
