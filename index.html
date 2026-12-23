@@ -12,7 +12,7 @@
 body{background:radial-gradient(circle at 8% 11%,rgba(255,228,119,.55) 0 42px,transparent 43px),radial-gradient(circle at 92% 17%,rgba(155,216,231,.5) 0 65px,transparent 66px),radial-gradient(circle at 20% 88%,rgba(245,157,181,.36) 0 52px,transparent 53px),var(--paper);color:var(--ink);font-family:'Spectral', Georgia, serif}
 .app{width:min(720px,100%);min-height:100vh;margin:auto;padding:21px 18px;display:flex;flex-direction:column}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:9px 2px}
-.brand{font:11px 'Recursive', ui-monospace, monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.brand{font:13px 'Recursive', ui-monospace, monospace;color:var(--ink)}
 .reset{border:2px solid transparent;border-radius:99px;background:none;color:var(--muted);font:11px 'Recursive', ui-monospace, monospace;cursor:pointer;padding:7px 9px}.reset:hover,.reset:focus-visible{border-color:var(--line);color:var(--ink);outline:none}
 main{flex:1;display:flex;align-items:center;justify-content:center}
 .screen{width:100%;text-align:center;padding:28px 0;animation:in .32s ease}@keyframes in{from{opacity:0;transform:translateY(9px) rotate(.3deg)}to{opacity:1;transform:none}}
@@ -51,7 +51,7 @@ button:focus-visible{outline:2px solid #98553d;outline-offset:3px}
 </head>
 <body>
 <div class="app">
-<header><div class="brand">for parents of bored kids</div><button class="reset" onclick="home()">start over</button></header>
+<header><div class="brand">For parents of bored kids</div><button class="reset" onclick="home()">start over</button></header>
 <main id="main"></main>
 <footer><a class="salene-home-link" href="https://saleney.github.io/">← Back to Salene’s Playground</a></footer>
 </div>
@@ -246,7 +246,7 @@ function home(){
  state={age:null,kids:null,mode:null,stuff:null,time:null};
  current=null;
  render(`
-  <div class="mark">✦</div>
+  <div class="mark">?</div>
   <h1>Hmm.</h1>
   <div class="question">What kind of moment are your kids having?</div>
   <div class="choices">
@@ -262,7 +262,7 @@ function home(){
 function pickMode(mode){
  state.mode=mode;
  render(`
-  <div class="mark">✦</div>
+  <div class="mark">?</div>
   <div class="question">How old are they?</div>
   <div class="choices">
    <button class="choice" onclick="pickAge('2-3')"><span class="doodle mint" aria-hidden="true">◌</span>Toddlers<span class="age-sub">2–3 years</span></button>
@@ -276,7 +276,7 @@ function pickMode(mode){
 function pickAge(age){
  state.age=age;
  render(`
-  <div class="mark">✦</div>
+  <div class="mark">?</div>
   <div class="question">What do we have to work with?</div>
   <div class="choices">
    <button class="choice" onclick="pickStuff('around')"><span class="doodle pink" aria-hidden="true">⌂</span>Just what's around</button>
@@ -290,7 +290,7 @@ function pickAge(age){
 function pickStuff(stuff){
  state.stuff=stuff;
  render(`
-  <div class="mark">✦</div>
+  <div class="mark">?</div>
   <div class="question">How much time do we actually have?</div>
   <div class="choices">
    <button class="choice" onclick="pickTime(5)"><span class="doodle pink" aria-hidden="true">·</span>Five minutes</button>
@@ -304,7 +304,7 @@ function pickTime(time){
  state.time=time;
  const oneChild=state.age==="mixed"?"":`<button class="choice" onclick="pickKids('1')"><span class="doodle yellow" aria-hidden="true">●</span>1</button>`;
  render(`
-  <div class="mark">✦</div>
+  <div class="mark">?</div>
   <div class="question">How many kids?</div>
   <div class="choices">
    ${oneChild}
@@ -316,7 +316,7 @@ function pickTime(time){
 function pickKids(kids){
  state.kids=kids;
  render(`
-  <div class="mark">✦</div>
+  <div class="mark">?</div>
   <div class="question">Hmm...</div>
  `);
  setTimeout(showActivity, 450);
