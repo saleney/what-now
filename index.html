@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>What Should We Do? — Screen-Free Ideas for Kids</title>
-<meta name="description" content="A gentle activity picker for parents of bored kids.">
+<title>What Now?</title>
+<meta name="description" content="Ideas for bored kids, no screens.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700&family=Recursive:wght,CASL,MONO@300..800,1,1&display=swap');
 :root{--paper:#fff8e8;--ink:#293c3b;--muted:#6d756e;--line:#293c3b;--green:#8fc986;--pink:#f59db5;--yellow:#ffe477;--blue:#9bd8e7}
@@ -222,7 +222,17 @@ const activities=[
 {age:["mixed"],kids:["2","3+"],title:"Indoor Campfire",emoji:"🔥",copy:"Make a pretend campfire with blankets or paper.",do:"Tell stories, sing, or invent a creature that lives nearby.",time:"20–30 min",energy:["make","calm"],materials:["any"],adult:"together",mess:"none"},
 {age:["mixed"],kids:["2","3+"],title:"Family Parade Route",emoji:"🎺",copy:"Plan a short parade route.",do:"Little kids choose the movement. Older kids make signs, rules, or a route.",time:"15–25 min",energy:["move","make"],materials:["any"],adult:"together",mess:"none"},
 {age:["mixed"],kids:["2","3+"],title:"Mystery Box",emoji:"📦",copy:"Put one ordinary object in a box.",do:"Younger kids guess by touch. Older kids invent clues and stories about it.",time:"10–20 min",energy:["explore","calm"],materials:["any"],adult:"together",mess:"none"},
-{age:["mixed"],kids:["2","3+"],title:"Family Movie Without a Movie",emoji:"🎬",copy:"Make your own tiny scene.",do:"Younger kids act. Older kids direct. Everyone gets a role.",time:"20–30 min",energy:["make"],materials:["any"],adult:"supervise",mess:"none"}
+{age:["mixed"],kids:["2","3+"],title:"Family Movie Without a Movie",emoji:"🎬",copy:"Make your own tiny scene.",do:"Younger kids act. Older kids direct. Everyone gets a role.",time:"20–30 min",energy:["make"],materials:["any"],adult:"supervise",mess:"none"},
+/* Added 23 Dec 2026: rainy day, car or waiting, bedtime calm. */
+{age:["2-3"],kids:["1","2","3+"],title:"Raindrop Race",emoji:"🌧️",copy:"Watch the raindrops on a window.",do:"Each pick a drop. Cheer for yours as it slides down.",time:"5–10 min",energy:["calm","explore"],materials:["any"],adult:"together",mess:"none"},
+{age:["4-5"],kids:["1","2","3+"],title:"Blanket Fort Library",emoji:"⛺",copy:"Build a fort with blankets and chairs.",do:"Bring in a pile of books and a flashlight. Read inside.",time:"20–40 min",energy:["make","calm"],materials:["any"],adult:"supervise",mess:"little"},
+{age:["mixed"],kids:["2","3+"],title:"Indoor Picnic",emoji:"🧺",copy:"Spread a blanket on the floor.",do:"Bring snacks, plates, and a few stuffed animal guests. Eat like it's a sunny day.",time:"15–30 min",energy:["make","calm"],materials:["any"],adult:"together",mess:"little"},
+{age:["2-3"],kids:["1","2","3+"],title:"I Spy Colors",emoji:"🟡",copy:"Say, “I spy something yellow.”",do:"Let them look and guess. Then they pick the next color.",time:"5–10 min",energy:["explore","calm"],materials:["any","outside"],adult:"together",mess:"none"},
+{age:["6-8"],kids:["1","2","3+"],title:"Story in Three Words",emoji:"💬",copy:"Each person adds three words to a story.",do:"Keep going around until the story gets silly. Then start a new one.",time:"5–15 min",energy:["make","calm"],materials:["any"],adult:"together",mess:"none"},
+{age:["9+"],kids:["2","3+"],title:"Hum the Song",emoji:"🎵",copy:"Hum a song without the words.",do:"Everyone else guesses it. Whoever gets it hums next.",time:"5–15 min",energy:["calm","make"],materials:["any"],adult:"independent",mess:"none"},
+{age:["4-5"],kids:["1","2","3+"],title:"Flashlight Shadows",emoji:"🔦",copy:"Turn off the lights and turn on a flashlight.",do:"Make shadow animals on the wall with your hands.",time:"5–15 min",energy:["calm","make"],materials:["any"],adult:"together",mess:"none"},
+{age:["6-8"],kids:["1","2","3+"],title:"Whisper Story",emoji:"🤫",copy:"Tell a bedtime story only in whispers.",do:"Take turns adding one quiet sentence. Keep it sleepy.",time:"5–10 min",energy:["calm"],materials:["any"],adult:"together",mess:"none"},
+{age:["mixed"],kids:["1","2","3+"],title:"Three Good Things",emoji:"🌙",copy:"Before bed, name three good things from today.",do:"They can be tiny. Everyone gets a turn, grown-ups too.",time:"5 min",energy:["calm"],materials:["any"],adult:"together",mess:"none"}
 ];
 
 const normalizedActivities=activities.map(activity=>{
@@ -348,13 +358,13 @@ function showNoMatch(){
    <div class="kicker">nothing quite fits</div>
    <div class="activity-doodle" aria-hidden="true">?</div>
    <h2>Hmm. Not this exact moment.</h2>
-   <p class="copy">I don't have an honest match for all of that yet.</p>
+   <p class="copy">Nothing fits all of that yet.</p>
    <div class="actions">
     ${moreTime.length?`<button class="action" onclick="stretchTime()">Stretch the time</button>`:""}
     ${otherStuff.length?`<button class="action" onclick="useDifferentStuff()">Use different stuff</button>`:""}
     <button class="action secondary" onclick="home()">Start over</button>
    </div>
-   <div class="note">Better no idea than the wrong idea.</div>
+   <div class="note">Try changing one answer.</div>
   </div>
  `);
 }
@@ -387,7 +397,7 @@ function showActivity(options={}){
     <button class="action" onclick="showActivity()">↻ Another</button>
     <button class="action secondary" onclick="home()">Start over</button>
    </div>
-   <div class="note">Follow their curiosity. Change it if they take it somewhere better.</div>
+   <div class="note">Let them change it.</div>
   </div>
  `);
 }
